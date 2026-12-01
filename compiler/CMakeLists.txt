@@ -17,7 +17,13 @@ FetchContent_Declare(
     GIT_REPOSITORY https://github.com/jbeder/yaml-cpp.git
     GIT_TAG 0.8.0
 )
+
+# yaml-cpp 0.8.0's CMakeLists.txt declares cmake_minimum_required(VERSION 3.5),
+# which newer CMake releases (>= 4.0) reject outright. Allow configuring it
+# anyway by setting the minimum policy version for the duration of the fetch.
+set(CMAKE_POLICY_VERSION_MINIMUM 3.5)
 FetchContent_MakeAvailable(yaml-cpp)
+unset(CMAKE_POLICY_VERSION_MINIMUM)
 
 if(WIN32)
     list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
